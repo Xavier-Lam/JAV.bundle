@@ -7,7 +7,7 @@ import re
 VIDEO_CODE_PATTERN = re.compile(
     r"(?:^|\s|\[|\(|\.|\\|/)"
     r"([a-zA-Z]+-[a-zA-Z]*\d+)"
-    r"(?:$|\s|\]|\)|\.)",
+    r"(?:$|\s|\]|\)|\.|-)",
 )
 
 
