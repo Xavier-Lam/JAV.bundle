@@ -345,17 +345,17 @@ class PlexLogHandler(logging.Handler):
                 agent_name = agent_name[len("agents."):]
             msg = u"[%s] %s" % (agent_name, record.getMessage())
             if record.exc_info:
-                Log.Exception(msg)
+                Log.Exception("%s", msg)
             elif record.levelno >= logging.CRITICAL:
-                Log.Critical(msg)
+                Log.Critical("%s", msg)
             elif record.levelno >= logging.ERROR:
-                Log.Error(msg)
+                Log.Error("%s", msg)
             elif record.levelno >= logging.WARNING:
-                Log.Warn(msg)
+                Log.Warn("%s", msg)
             elif record.levelno >= logging.INFO:
-                Log.Info(msg)
+                Log.Info("%s", msg)
             else:
-                Log.Debug(msg)
+                Log.Debug("%s", msg)
             if getattr(record, "stack_info", None):
                 Log.Stack()
         except Exception:
